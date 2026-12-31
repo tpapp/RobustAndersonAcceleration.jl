@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+RobustAndersonAcceleration = "083b31c1-d919-4048-a4c2-219bf0ee0f63"
+
+[sources]
+RobustAndersonAcceleration = {path = ".."}
+
+[compat]
+Documenter = "1"
