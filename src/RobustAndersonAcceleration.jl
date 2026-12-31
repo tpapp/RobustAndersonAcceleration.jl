@@ -6,9 +6,6 @@ problems where the function evaluation itself is the expensive part.
 
 ## Public API
 
-
-## Public API
-
 No symbols are exported. It is recommended that the user `import`s the package with an
 alias, eg
 
@@ -16,8 +13,7 @@ alias, eg
 import RobustAndersonAcceleration as RAA
 ```
 
-See [`fixed_point`](@ref), [`SVDSolver`](@ref), [`CheckTermination`](@ref), and
-[`FixedPointResult`](@ref).
+$(DocStringExtensions.PUBLIC)
 """
 module RobustAndersonAcceleration
 
@@ -290,18 +286,22 @@ end
 struct RelAbsDiff{T}
     atol::T
     rtol::T
-    """
-    $(SIGNATURES)
-
-    A callable with vector arguments `(a, b)` that evaluates to a boolean, true iff
-    ``\\| a - b \\|_2 ≤ \\max(1, \\|a\\|_2, \\|b\\|_2)
-    """
-    function RelAbsDiff(atol::T = 1e-8, rtol::T = atol) where T
+    function RelAbsDiff(atol::T, rtol::T) where {T<:AbstractFloat}
         @argcheck atol ≥ 0
         @argcheck rtol ≥ 0
         new{T}(atol, rtol)
     end
 end
+
+"""
+$(SIGNATURES)
+
+A callable with vector arguments `(a, b)` that evaluates to a boolean, true iff
+``\\| a - b \\|_2 ≤ atol + rtol ⋅ \\max(1, \\|a\\|_2, \\|b\\|_2).
+
+`atol` and `rtol` default to `√eps()`.
+"""
+RelAbsDiff(; atol = √eps(), rtol = √eps()) = RelAbsDiff(promote(float(atol), float(rtol))...)
 
 function (rac::RelAbsDiff{T})(a::AbstractVector, b::AbstractVector) where T
     (; atol, rtol) = rac
@@ -370,7 +370,7 @@ Find the fixed point ``x = f(x)`` using an Anderson acceleration algorithm.
 Throws an error when the input and output vector lengths do no match, but catches
 non-finite values with termination `:nonfinite`.
 
-# Keyword arguments
+# Keyword arguments (with their defaults)
 
 - `solver = SVDSolver()` is used for solving the subproblem.
 
@@ -389,8 +389,8 @@ non-finite values with termination `:nonfinite`.
 - `depth::Int = 5`: how many of the past iterations to use for the new value.
 
 - `trace::Bool = false`: when `true`, the `trace` vector keeps iterations and diagnostic
-  information as `NamedTuple`s. When `false`, this is empty. The format of this vector
-  is not part of the API and may change with minor versions.
+  information as `NamedTuple`s. When `false`, this is empty. **The format of this vector
+  is not part of the API and may change with minor versions.**
 
 # Return value
 
