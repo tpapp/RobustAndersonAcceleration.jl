@@ -22,6 +22,7 @@ r.diagnostics                   # ill-conditioning, but solver worked
 ```@docs
 RobustAndersonAcceleration.fixed_point
 RobustAndersonAcceleration.FixedPointResult
+```
 
 ## Customizing the solver and convergence
 
