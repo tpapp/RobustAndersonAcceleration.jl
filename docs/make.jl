@@ -8,6 +8,7 @@ makedocs(
     authors = "Tamás K. Papp",
     sitename = "RobustAndersonAcceleration.jl",
     pages = Any["index.md"],
+    checkdocs = :exports,
 )
 
 # Some setup is needed for documentation deployment, see “Hosting Documentation” and
