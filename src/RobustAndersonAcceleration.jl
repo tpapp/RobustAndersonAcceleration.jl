@@ -13,12 +13,12 @@ alias, eg
 import RobustAndersonAcceleration as RAA
 ```
 
-$(DocStringExtensions.PUBLIC)
+$(PUBLIC)
 """
 module RobustAndersonAcceleration
 
 using ArgCheck: @argcheck
-using DocStringExtensions: SIGNATURES, FIELDS
+using DocStringExtensions: SIGNATURES, FIELDS, PUBLIC
 using LinearAlgebra: norm, svd
 using Printf: @sprintf
 
